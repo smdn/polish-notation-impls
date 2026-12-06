@@ -220,7 +220,7 @@ jobs:
             # current major version is below CLANG_MINIMUM_VERSION.
             Write-Host "Installing LLVM (required major version: ${minimum_major_version}, installed major version: ${installed_major_version})..."
 
-            choco install llvm -y
+            choco upgrade llvm -y
 
             $path_to_llvm_bin = 'C:\Program Files\LLVM\bin'
 
