@@ -47,7 +47,7 @@ env:
   # cSpell:disable
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   DOTNET_NOLOGO: true
-  DOTNET_SDK_MINIMUM_VERSION: "10.0.100"
+  DOTNET_CHECK_LATEST: false # use installed version if available; https://github.com/actions/setup-dotnet#using-the-check-latest-input
   NODEJS_VERSION: 26
   JAVA_VERSION: 21
   GPP_MINIMUM_VERSION: 14
@@ -128,12 +128,12 @@ jobs:
           persist-credentials: false
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Prepare .NET SDK ${{ env.DOTNET_SDK_MINIMUM_VERSION }}
+      - name: Prepare .NET SDK
         background: true
         uses: smdn/workflows-dotnet/actions/prepare-dotnet-sdk@dc57a42ed6353970577181d69f4f848ca5052ec4 # actions/prepare-dotnet-sdk/v1.4.0
         if: ${{ matrix.target-impl == 'csharp' || matrix.target-impl == 'visualbasic' }}
         with:
-          minimal_dotnet_sdk_version: '${{ env.DOTNET_SDK_MINIMUM_VERSION }}'
+          path_global_json: "global.json"
 
       - name: Setup Java
         background: true
